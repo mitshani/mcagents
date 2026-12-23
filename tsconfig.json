@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "outDir": "dist",
+    "types": ["node"]
+  },
+  "include": ["*.ts", "api/*.ts", "mcp/*.ts", "core/*.ts", "editions/*.ts", "education/*.ts", "render/*.ts", "bedrock/*.ts", "tests/**/*.ts"]
+}

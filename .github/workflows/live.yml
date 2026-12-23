@@ -1,0 +1,63 @@
+# Plays on throwaway Paper and Bedrock servers inside the runner.
+# Running it accepts the Minecraft EULA: https://www.minecraft.net/eula
+name: Live servers
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      PAPER_URL: https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar
+      PAPER_SHA256: 2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1
+      BDS_URL: https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.26.61.1.zip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - name: Start Paper on 25566
+        run: |
+          mkdir -p "$RUNNER_TEMP/java" && cd "$RUNNER_TEMP/java"
+          curl -fsSL -o paper.jar "$PAPER_URL"
+          echo "$PAPER_SHA256  paper.jar" | sha256sum -c
+          echo eula=true > eula.txt
+          printf '%s\n' server-ip=127.0.0.1 server-port=25566 online-mode=false gamemode=survival \
+            difficulty=peaceful 'level-type=minecraft\:flat' spawn-protection=0 view-distance=6 > server.properties
+          nohup java -Xmx2G -jar paper.jar nogui > server.log 2>&1 &
+      - name: Start Bedrock on 19132
+        run: |
+          mkdir -p "$RUNNER_TEMP/bedrock" && cd "$RUNNER_TEMP/bedrock"
+          curl -fsSL --http1.1 -A 'Mozilla/5.0' -o bds.zip "$BDS_URL"
+          unzip -q bds.zip
+          set_property() { sed -i "/^$1=/d" server.properties; echo "$1=$2" >> server.properties; }
+          set_property online-mode false
+          set_property gamemode survival
+          set_property difficulty peaceful
+          set_property transport nethernet
+          set_property level-seed 1337
+          set_property view-distance 8
+          LD_LIBRARY_PATH=. nohup ./bedrock_server > server.log 2>&1 < <(sleep infinity) &
+      - name: Wait for both servers
+        run: |
+          timeout 240 bash -c 'until grep -q "Done (" "$RUNNER_TEMP/java/server.log"; do sleep 2; done'
+          timeout 120 bash -c 'until grep -q "Server started" "$RUNNER_TEMP/bedrock/server.log"; do sleep 2; done'
+      - name: REST
+        run: pnpm test:rest:live
+      - name: MCP over HTTP
+        if: always()
+        run: pnpm test:http
+      - name: MCP over stdio
+        if: always()
+        run: pnpm test:stdio
+      - name: Server logs
+        if: failure()
+        run: tail -n 60 "$RUNNER_TEMP"/*/server.log

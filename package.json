@@ -1,0 +1,58 @@
+{
+  "name": "mcagents",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Headless Minecraft players for AI agents, over MCP and a REST API. Java, Bedrock and Education.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mitshani/mcagents.git"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.0.0",
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "bedrock-protocol": "^3.61.0",
+    "minecraft-data": "^3.119.0",
+    "mineflayer": "^4.39.0",
+    "mineflayer-pathfinder": "^2.4.5",
+    "prismarine-world": "3.7.0",
+    "vec3": "^0.2.0",
+    "ws": "^8.22.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/ws": "^8.18.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "raknet-native",
+      "esbuild"
+    ],
+    "patchedDependencies": {
+      "bedrock-protocol@3.61.0": "patches/bedrock-protocol@3.61.0.patch"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "mcp": "tsx mcp/server.ts",
+    "test:stdio": "tsx tests/smoke-mcp.ts",
+    "test:education": "tsx --test tests/education.test.ts",
+    "test:education:direct": "tsx tests/e2e-education.ts",
+    "test:java": "tsx tests/e2e-java.ts",
+    "test:bedrock": "tsx tests/e2e-bedrock.ts",
+    "doctor": "tsx cli.ts doctor",
+    "mcp:http": "tsx mcp/http.ts",
+    "test:http": "tsx tests/smoke-http.ts",
+    "test:rest": "tsx --test tests/rest.test.ts",
+    "test:rest:live": "tsx tests/smoke-rest.ts"
+  },
+  "bin": {
+    "mcagents": "cli.ts"
+  }
+}

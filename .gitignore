@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env*
+*.log
+*.png
+*.pem
+*.key
+*auth-cache*
+*.session
+# Local Minecraft servers and worlds
+infra/

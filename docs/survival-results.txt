@@ -1,0 +1,33 @@
+PASS spawn [{"x":10.5,"y":64,"z":5.5},"survival",33]
+PASS scan [{"position":{"x":10,"y":63,"z":5},"name":"red_sand","distance":1,"hardness":0.5},{"position":{"x":9,"y":63,"z":5},"name":"dirt","distance":1.41,"hardness":0.5},{"position":{"x":10,"y":63,"z":4},"name":"red_sand","distance":1.41,"hardness":0.5}]
+PASS png 421
+PASS move {"ok":true,"action":"moveTo","edition":"java","detail":{"position":{"x":13.5,"y":64,"z":5.5},"via":"mineflayer-pathfinder"},"ms":416}
+PASS dig [{"ok":true,"action":"dig","edition":"java","detail":{"block":"dirt","position":{"x":13,"y":64,"z":6},"verified":true},"ms":754},"air"]
+PASS pickup [12,13]
+PASS place {"ok":true,"action":"place","edition":"java","detail":{"block":"dirt","position":{"x":12,"y":64,"z":5},"verified":true},"ms":351}
+PASS craft {"ok":true,"action":"craft","edition":"java","detail":{"item":"oak_planks","count":4,"usedTable":false},"ms":31}
+PASS equip {"ok":true,"action":"equip","edition":"java","detail":{"item":"stick","destination":"hand"},"ms":1}
+PASS drop {"ok":true,"action":"drop","edition":"java","detail":{"item":"stick","count":1},"ms":1}
+PASS deposit {"ok":true,"action":"containerTransfer","edition":"java","detail":{"direction":"deposit","item":"dirt","count":1,"position":{"x":13,"y":64,"z":7}},"ms":469}
+PASS withdraw {"ok":true,"action":"containerTransfer","edition":"java","detail":{"direction":"withdraw","item":"dirt","count":1,"position":{"x":13,"y":64,"z":7}},"ms":2}
+PASS attack damage {"ok":true,"action":"attack","edition":"java","detail":{"entity":"cow","distance":2.13},"ms":2}
+PASS eat [{"ok":true,"action":"eat","edition":"java","detail":{"item":"cooked_beef","food":11},"ms":1616},11]
+PASS 3x3 {"ok":true,"action":"craft","edition":"java","detail":{"item":"wooden_pickaxe","count":1,"usedTable":true},"ms":603}
+PASS smelt {"ok":true,"action":"smelt","edition":"java","detail":{"item":"stone","count":1},"ms":10095}
+PASS spawn [{"x":0.5,"y":65,"z":0.5},"survival",257]
+PASS scan [{"position":{"x":0,"y":64,"z":0},"name":"red_sand","distance":1,"hardness":0.5},{"position":{"x":-1,"y":64,"z":0},"name":"red_sand","distance":1.41,"hardness":0.5},{"position":{"x":0,"y":64,"z":-1},"name":"red_sand","distance":1.41,"hardness":0.5}]
+PASS png 54
+PASS move {"ok":true,"action":"moveTo","edition":"bedrock","detail":{"position":{"x":3.65,"y":65,"z":0.5},"distance":0.15,"steps":3,"via":"astar+physics"},"ms":704}
+PASS dig [{"ok":true,"action":"dig","edition":"bedrock","detail":{"block":"dirt","position":{"x":3,"y":65,"z":1},"ticks":17,"verified":true},"ms":799},"air"]
+PASS pickup [12,13]
+PASS place {"ok":true,"action":"place","edition":"bedrock","detail":{"block":"dirt","position":{"x":2,"y":65,"z":0},"verified":true},"ms":117}
+PASS craft {"ok":true,"action":"craft","edition":"bedrock","detail":{"item":"oak_planks","count":4,"via":"item_stack_request:2x2"},"ms":52}
+PASS equip {"ok":true,"action":"equip","edition":"bedrock","detail":{"item":"stick","slot":1,"destination":"hand"},"ms":1}
+PASS drop {"ok":true,"action":"drop","edition":"bedrock","detail":{"item":"stick","count":1,"via":"item_stack_request"},"ms":39}
+PASS deposit {"ok":true,"action":"containerTransfer","edition":"bedrock","detail":{"direction":"deposit","item":"dirt","count":1,"position":{"x":3,"y":65,"z":2}},"ms":181}
+PASS withdraw {"ok":true,"action":"containerTransfer","edition":"bedrock","detail":{"direction":"withdraw","item":"dirt","count":1,"position":{"x":3,"y":65,"z":2}},"ms":158}
+PASS attack damage {"ok":true,"action":"attack","edition":"bedrock","detail":{"entityId":"493","target":"cow","distance":1.47,"via":"item_use_on_entity"},"ms":111}
+PASS eat [{"ok":true,"action":"eat","edition":"bedrock","detail":{"item":"cooked_beef","food":15,"via":"item_use+item_release"},"ms":1621},15]
+PASS 3x3 {"ok":true,"action":"craft","edition":"bedrock","detail":{"item":"wooden_pickaxe","count":1,"via":"item_stack_request:3x3"},"ms":260}
+PASS smelt {"ok":true,"action":"smelt","edition":"bedrock","detail":{"item":"stone","count":1},"ms":10156}
+
