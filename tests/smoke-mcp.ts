@@ -52,7 +52,7 @@ check('concurrent scans', pair.ok && pair.parsed.result.every((r: any) => r[1] >
 for (const args of [{ botId: 'miner' }, {}]) {
   const img: any = await client.callTool({
     name: 'mc_screenshot',
-    arguments: { ...args, width: 128, height: 96, mode: 'first_person' },
+    arguments: { ...args, width: 200, height: 140, mode: 'first_person' },
   })
   check('mc_screenshot', img.content[0].type === 'image' && img.content[0].data.startsWith('iVBOR'), args)
   check('disconnect', (await call('mc_disconnect', args)).ok, args)
