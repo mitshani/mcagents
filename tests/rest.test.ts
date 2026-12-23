@@ -103,7 +103,7 @@ test('reads and actions work without a player', async () => {
 test('errors carry the right status', async () => {
   await expectError(await get('/v1/nope'), 404, /openapi/)
   await expectError(await get('/v1/bots/ghost'), 404, /no bot session "ghost"/)
-  await expectError(await get('/v1/bots/ghost/screenshot?width=128&mode=top_down'), 404, /ghost/)
+  await expectError(await get('/v1/bots/ghost/screenshot?width=160&mode=top_down'), 404, /ghost/)
   await expectError(await post('/v1/bots/ghost/code', { code: 'return bot' }), 404, /ghost/)
   await expectError(await fetch(`${base}/v1/bots/ghost`, { method: 'DELETE', headers: auth }), 404, /ghost/)
   await expectError(await post('/v1/actions/code', { code: 'throw new Error("boom")' }), 422, /boom/)
@@ -121,7 +121,8 @@ test('input is validated strictly', async () => {
   await expectError(await post('/v1/bots/ghost/move_to', { x: 1, y: 2, z: 3, botId: 'other' }), 400, /invalid/)
   await expectError(await post('/v1/bots/ghost/chat', { message: '/op me' }), 400, /invalid/)
   await expectError(await post('/v1/bots/ghost/use', { x: 1 }), 400, /together/)
-  await expectError(await get('/v1/bots/ghost/screenshot?width=wide'), 400, /invalid/)
+  for (const query of ['width=wide', 'width=159', 'width=961', 'height=119', 'height=541'])
+    await expectError(await get(`/v1/bots/ghost/screenshot?${query}`), 400, /invalid/)
   await expectError(await post('/v1/bots/ghost/dig', '{'), 400, /JSON/)
   await expectError(await post('/v1/bots/ghost/dig', '{}', { 'content-type': 'text/plain' }), 415, /application\/json/)
   await expectError(await post('/v1/actions/code', { code: 'x'.repeat(1_000_001) }), 413, /exceeds/)

@@ -307,8 +307,9 @@ export const actions = {
     input: z.strictObject({
       ...identity,
       mode: z.enum(['first_person', 'third_person', 'top_down', 'isometric']).optional(),
-      width: z.number().int().min(64).max(1280).optional(),
-      height: z.number().int().min(64).max(960).optional(),
+      // The limits of render/screenshot.ts, which clamps anything outside them.
+      width: z.number().int().min(160).max(960).default(480),
+      height: z.number().int().min(120).max(540).default(270),
     }),
     run: (args) => driver(args).screenshot(args),
   }),

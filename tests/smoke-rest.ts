@@ -35,13 +35,14 @@ try {
     const scan = await call('POST', `${bot}/scan`, { radius: 4 })
     check(`${edition} scan`, scan.status === 200 && scan.body.length > 0, scan.body.length)
 
-    const png = await fetch(`${base}${bot}/screenshot?mode=first_person&width=128&height=96`)
+    const png = await fetch(`${base}${bot}/screenshot?mode=first_person&width=200&height=140`)
     const bytes = Buffer.from(await png.arrayBuffer())
     check(
       `${edition} screenshot as PNG`,
       png.headers.get('content-type') === 'image/png' &&
         bytes.subarray(1, 4).toString() === 'PNG' &&
-        bytes.readUInt32BE(16) === 128,
+        bytes.readUInt32BE(16) === 200 &&
+        bytes.readUInt32BE(20) === 140,
       bytes.length,
     )
     const shot = await call('GET', `${bot}/screenshot?mode=top_down`)

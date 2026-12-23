@@ -20,3 +20,8 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test:rest
       - run: pnpm test:education
+      - name: Lint the OpenAPI document
+        run: |
+          pnpm mcp:http &
+          curl -fsS --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:3922/openapi.json -o "$RUNNER_TEMP/openapi.json"
+          pnpm dlx @redocly/cli@2 lint "$RUNNER_TEMP/openapi.json"
