@@ -48,6 +48,8 @@ jobs:
           unzip -q bds.zip
           set_property() { sed -i "/^$1=/d" server.properties; echo "$1=$2" >> server.properties; }
           set_property online-mode false
+          set_property allow-list false
+          set_property server-udp-ports 19132
           set_property gamemode survival
           set_property difficulty peaceful
           set_property transport nethernet
@@ -56,8 +58,8 @@ jobs:
           LD_LIBRARY_PATH=. nohup ./bedrock_server > server.log 2>&1 < <(sleep infinity) &
       - name: Wait for both servers
         run: |
-          timeout 240 bash -c 'until grep -q "Done (" "$RUNNER_TEMP/java/server.log"; do sleep 2; done'
-          timeout 120 bash -c 'until grep -q "Server started" "$RUNNER_TEMP/bedrock/server.log"; do sleep 2; done'
+          timeout 60 bash -c 'until grep -q "Server started" "$RUNNER_TEMP/bedrock/server.log"; do sleep 1; done'
+          timeout 120 bash -c 'until grep -q "Done (" "$RUNNER_TEMP/java/server.log"; do sleep 1; done'
       - run: pnpm ${{ matrix.suite }}
         timeout-minutes: 5
       - name: Server logs
